@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Home — MyPortfolio{% endblock %}
+
+{% block content %}
+
+<div class="hero">
+    <h1>👋 Hello, I'm {{ 'Farhan' }}</h1>
+    <p>Django developer in training</p>
+    <p>{{ today|date:"l, d F Y" }}</p>
+    <span class="badge">🚀 Open to opportunities</span>
+</div>
+
+<!-- Skills Section -->
+<div class="card">
+    <h2>⚡ Featured Skills</h2>
+    {% if skills %}
+        <div class="skills-grid">
+            {% for skill in skills %}
+            <div class="skill-item">
+                <div class="skill-name">
+                    {{ skill.name }}
+                    <span class="skill-pct">{{ skill.proficiency }}%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-bar-fill" style="width: {{ skill.proficiency }}%"></div>
+                </div>
+                <span class="skill-tag tag-{{ skill.category }}">{{ skill.get_category_display }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="empty">No skills added yet. <a href="/admin/">Add some in the admin panel →</a></p>
+    {% endif %}
+</div>
+
+<!-- Projects Section -->
+<div class="card">
+    <h2>🛠 Featured Projects</h2>
+    {% if projects %}
+        <div class="projects-list">
+            {% for project in projects %}
+            <div class="project-card">
+                <h3>{{ project.title }}</h3>
+                <p>{{ project.description|truncatechars:120 }}</p>
+                <div class="tech-chips">
+                    {% for tech in project.tech_used.split %}
+                        <span class="tech-chip">{{ tech|cut:"," }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="empty">No projects added yet. <a href="/admin/">Add some in the admin panel →</a></p>
+    {% endif %}
+</div>
+
+{% endblock %}

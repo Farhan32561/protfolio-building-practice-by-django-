@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}About{% endblock %}
+
+{% block content %}
+
+    <h1>{{ page_title }}</h1>
+
+    <p>{{ description|truncatechars:100 }}</p>
+
+    <h2>Technologies used</h2>
+    <ul>
+        {% for tech in tech_list %}
+            <li>{{ tech|title }}</li>
+        {% endfor %}
+    </ul>
+
+    <p>Total technologies: {{ tech_list|length }}</p>
+
+{% endblock %}
